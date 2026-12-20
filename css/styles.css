@@ -218,8 +218,8 @@ body {
   transition: color 180ms ease;
 }
 
-.list li:first-child {
-  border-top: 1px solid var(--gray-light);
+.list li:last-child {
+  border-bottom: 0;
 }
 
 .compare__note {
