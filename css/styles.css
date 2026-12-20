@@ -22,7 +22,8 @@ body {
 
 .hero,
 .compare,
-.role {
+.role,
+.offer {
   padding-left: clamp(1.25rem, 6vw, 5.5rem);
   padding-right: clamp(1.25rem, 6vw, 5.5rem);
   background: var(--white);
@@ -190,6 +191,20 @@ body {
   min-height: 78svh;
   padding-top: clamp(3rem, 8vw, 5.5rem);
   padding-bottom: clamp(3rem, 8vw, 5.5rem);
+}
+
+.offer {
+  padding-top: clamp(3rem, 8vw, 5.5rem);
+  padding-bottom: clamp(3rem, 8vw, 5.5rem);
+  border-top: 1px solid var(--gray-light);
+}
+
+.offer__inner {
+  width: min(100%, 68rem);
+}
+
+.offer .body {
+  max-width: 42rem;
 }
 
 .reveal {
