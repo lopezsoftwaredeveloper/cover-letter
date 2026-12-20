@@ -49,10 +49,10 @@ body {
 
 .hero {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   min-height: 85vh;
   min-height: 85svh;
-  padding-top: clamp(2.5rem, 7vw, 5.5rem);
+  padding-top: 7.75rem;
   padding-bottom: clamp(2.5rem, 7vw, 5.5rem);
   border-bottom: 1px solid var(--gray-light);
 }
@@ -316,8 +316,8 @@ body {
   .hero {
     min-height: 78vh;
     min-height: 78svh;
-    align-items: flex-end;
-    padding-top: clamp(2.25rem, 8vh, 3.5rem);
+    align-items: flex-start;
+    padding-top: 11.5rem;
     padding-bottom: clamp(2.4rem, 8vh, 3.75rem);
   }
 
