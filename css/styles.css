@@ -102,13 +102,33 @@ body {
 }
 
 .compare__col {
+  position: relative;
   min-width: 0;
-  padding-top: 0.25rem;
+  padding-top: 2.35rem;
 }
 
 .compare__col + .compare__col {
   padding-left: clamp(1.25rem, 3vw, 2.5rem);
   border-left: 1px solid var(--gray-light);
+}
+
+.float-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--gray-light);
+  background: var(--white);
+  color: var(--gray-dark);
+  font-size: clamp(0.88rem, 1.4vw, 1rem);
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.compare__col + .compare__col .float-label {
+  left: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .list {
@@ -171,9 +191,14 @@ body {
 
   .compare__col + .compare__col {
     padding-left: 0;
-    padding-top: 2rem;
+    padding-top: 4.5rem;
     border-left: 0;
     border-top: 1px solid var(--gray-light);
+  }
+
+  .compare__col + .compare__col .float-label {
+    left: 0;
+    top: 2rem;
   }
 }
 
