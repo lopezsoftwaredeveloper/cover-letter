@@ -1,0 +1,23 @@
+# Agent instructions
+
+## Subagents
+
+Always use subagents.
+
+- Use grok 4.7 medium for reading.
+- Use grok 4.7 high for editing.
+- Use a grok 4.7 extra high subagent only for making decisions.
+
+When launching a subagent, use `grok-4.7-medium` for reading, `grok-4.7-high` for editing, and `grok-4.7-xhigh` only for decisions.
+
+## Project
+
+This repository is the GitHub Pages project site for the portfolio.
+
+- Published URL: `https://lopezsoftwaredeveloper.github.io/cover-letter/`
+- Publish only from `master`. Everything on `master` is what gets published.
+- Do not rename the repository to `lopezsoftwaredeveloper.github.io`. This is a project site, not a user site.
+- The site is static: `index.html`, `css/styles.css`, `js/reveal.js`, and `.nojekyll`.
+- Keep the visible copy in Spanish unless the user corrects it.
+- Keep the white background and the three grays `#2f2f2f`, `#6b6b6b`, and `#d4d4d4`.
+- After a website change, verify desktop at 1440x900 and mobile at 390x844.
