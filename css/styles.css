@@ -211,6 +211,10 @@ body {
   border-top: 1px solid var(--gray-light);
 }
 
+.proposal + .offer {
+  border-top: 0;
+}
+
 .offer__inner {
   width: min(100%, 68rem);
 }
