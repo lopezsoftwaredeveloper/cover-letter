@@ -10,6 +10,8 @@ Always use subagents.
 
 When launching a subagent, use `grok-4.7-medium` for reading, `grok-4.7-high` for editing, and `grok-4.7-xhigh` only for decisions.
 
+Agents must never use fast.
+
 ## Project
 
 This repository is the GitHub Pages project site for the portfolio.
