@@ -31,20 +31,17 @@ GitHub Pages es un servicio de hospedaje de sitios estáticos. Toma HTML, CSS y 
 | --- | --- |
 | Owner | `lopezsoftwaredeveloper` |
 | Repo | `cover-letter` |
-| Rama actual | `master` |
+| Tipo de sitio | Project site |
+| Rama publicada | `master` (siempre) |
 | Remote | `https://github.com/lopezsoftwaredeveloper/cover-letter.git` |
 
-URL por defecto si se publica este repo tal cual (project site):
+Este portfolio es un **project site**. La URL publicada es:
 
 `https://lopezsoftwaredeveloper.github.io/cover-letter/`
 
-URL alternativa solo si el repositorio se llamara `lopezsoftwaredeveloper.github.io` (user site):
+No renombrar el repo a `lopezsoftwaredeveloper.github.io`. No tratar este sitio como user site. No asumir custom domain.
 
-`https://lopezsoftwaredeveloper.github.io/`
-
-Explicar ambas URLs. Confirmar con el usuario antes de renombrar el repo o asumir una URL. No decidir por el usuario. No asumir custom domain.
-
-El tutorial get-started de Actions usa `on.push.branches: [main]`. En este repo la rama actual es `master`: adaptar el trigger a la rama real.
+La rama publicada es siempre `master`. Todo lo que está en `master` es lo que se publica. El origen de publicación, el trigger de Actions y cualquier deploy apuntan a `master`. El tutorial get-started de Actions usa `on.push.branches: [main]`; en este repo el trigger es `master`.
 
 `.gitignore` ignora salidas de build como `dist`, `.next` y `out`. Si el origen es una rama, esos archivos no llegan al remoto. Si el origen es Actions, el workflow puede generarlos y subirlos como artefacto.
 
@@ -56,7 +53,7 @@ El tutorial get-started de Actions usa `on.push.branches: [main]`. En este repo 
 | Límite | 1 sitio por cuenta | 1 sitio por repositorio |
 | URL por defecto | `http(s)://<owner>.github.io` | `http(s)://<owner>.github.io/<repositoryname>` |
 
-Con el nombre actual, este repo es un project site. Si el origen es **Deploy from a branch**, la carpeta puede ser `/` o `/docs`.
+Este portfolio es un project site: repo `cover-letter`, URL `https://lopezsoftwaredeveloper.github.io/cover-letter/`. Si el origen es **Deploy from a branch**, la rama es siempre `master` y la carpeta puede ser `/` o `/docs`.
 
 Si el user/org site tiene custom domain, los project sites de la misma cuenta lo heredan: `www.example.com/<repository>`. Se puede override por repo.
 
@@ -77,8 +74,8 @@ Antes de publicar: quitar secretos y datos sensibles. No usar Pages para contras
 
 Configurar en **Settings > Pages**. Hay dos orígenes:
 
-1. **Deploy from a branch**: cualquier rama; carpeta `/` o `/docs`. Recomendado si no hace falta controlar el build. El archivo de entrada debe estar en el nivel superior de esa carpeta. Si se publica desde rama, Pages usa Jekyll por defecto.
-2. **GitHub Actions**: recomendado si el build no es Jekyll o no se quiere una rama con estáticos compilados. El artefacto debe incluir el archivo de entrada en su nivel superior.
+1. **Deploy from a branch**: en este repo, siempre la rama `master`; carpeta `/` o `/docs`. Recomendado si no hace falta controlar el build. El archivo de entrada debe estar en el nivel superior de esa carpeta. Si se publica desde rama, Pages usa Jekyll por defecto. Todo lo que está en `master` es lo que se publica.
+2. **GitHub Actions**: recomendado si el build no es Jekyll o no se quiere una rama con estáticos compilados. El trigger de publicación es push a `master`. El artefacto debe incluir el archivo de entrada en su nivel superior.
 
 Reglas operativas:
 
@@ -101,14 +98,15 @@ About Jekyll dice que Actions es el enfoque recomendado para desplegar y automat
 ## Checklist del primer publish
 
 ```
-- [ ] Confirmar user site vs project site y la URL; no renombrar el repo sin confirmación
+- [ ] Tratar el sitio como project site: `https://lopezsoftwaredeveloper.github.io/cover-letter/`
+- [ ] Publicar siempre desde `master`; lo que está en `master` es lo que se publica
 - [ ] Confirmar que el plan permite Pages y, en Free, que el repo es público
 - [ ] Quitar secretos y datos sensibles
 - [ ] Tener archivo de entrada en el nivel superior del origen
 - [ ] Elegir origen: Deploy from a branch o GitHub Actions
 - [ ] Si el origen es rama y el generador no es Jekyll: `.nojekyll` vacío en la raíz del origen
-- [ ] Si el origen es Actions: Source = GitHub Actions y workflow con trigger en la rama real (`master`)
-- [ ] Si es project site: assets y rutas bajo `/cover-letter/`
+- [ ] Si el origen es Actions: Source = GitHub Actions y workflow con trigger en `master`
+- [ ] Assets y rutas bajo `/cover-letter/`
 - [ ] Settings > Pages: configurar Source y Save
 - [ ] Esperar hasta 10 minutos y abrir Settings > Pages > Visit site
 - [ ] Comprobar que no hay secretos en el sitio publicado
@@ -118,7 +116,7 @@ Ruta de UI documentada para origen rama:
 
 1. Repositorio del sitio → **Settings** → **Pages**
 2. **Build and deployment** → **Source** → **Deploy from a branch**
-3. Elegir rama y, si aplica, carpeta `/` o `/docs`
+3. Elegir siempre la rama `master` y, si aplica, carpeta `/` o `/docs`
 4. **Save**
 
 Ruta de UI documentada para Actions:
@@ -131,7 +129,7 @@ Ruta de UI documentada para Actions:
 
 Flujo documentado:
 
-1. Trigger: push a la rama por defecto, o ejecución manual. En este repo, usar `master`.
+1. Trigger: push a `master`, o ejecución manual. La rama publicada es siempre `master`.
 2. `actions/checkout`
 3. Build si hace falta
 4. `actions/upload-pages-artifact`
@@ -191,7 +189,7 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-`path: '.'` sube el repositorio tal cual. Si hay un paso de build, subir la carpeta de salida de ese build. No hay plantilla oficial de Vite en docs de Pages. No presentar un YAML de Vite como oficial.
+`path: '.'` sube el repositorio tal cual. Si hay un paso de build, subir la carpeta de salida de ese build. El workflow publica lo que está en `master`. No hay plantilla oficial de Vite en docs de Pages. No presentar un YAML de Vite como oficial.
 
 ## Jekyll y `.nojekyll`
 

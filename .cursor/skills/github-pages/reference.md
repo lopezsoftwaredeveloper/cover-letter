@@ -30,18 +30,19 @@ Hechos del workspace, no de GitHub Docs:
 - Owner: `lopezsoftwaredeveloper`
 - Repo: `cover-letter`
 - Nombre completo: `lopezsoftwaredeveloper/cover-letter`
-- Rama actual: `master` (trackea `origin/master`)
+- Tipo de sitio: project site
+- Rama publicada: siempre `master` (trackea `origin/master`)
 - Contenido actual: `README.md` y `.gitignore` (este último ignora `dist`, `.next`, `node_modules`, entre otros)
 
-Si se publica este repo tal cual como sitio de proyecto, la URL por defecto es:
+Este portfolio es un project site. La URL publicada es:
 
 `https://lopezsoftwaredeveloper.github.io/cover-letter/`
 
-Si se quisiera un sitio de usuario, el repositorio tendría que llamarse `lopezsoftwaredeveloper.github.io` y la URL sería `https://lopezsoftwaredeveloper.github.io/`.
+No renombrar el repo a `lopezsoftwaredeveloper.github.io`. No tratar este sitio como user site.
 
-No elegir user site vs project site por el usuario. Explicar ambas URLs y confirmar antes de renombrar el repo o asumir una URL.
+La rama publicada es siempre `master`. Todo lo que está en `master` es lo que se publica.
 
-El tutorial get-started asume la rama `main`. En este repo la rama actual es `master`: si se usa ese workflow, adaptar el trigger a la rama real.
+El tutorial get-started asume la rama `main`. En este repo el trigger y el origen de publicación son `master`.
 
 ## Qué es GitHub Pages
 
@@ -101,8 +102,8 @@ Configurar origen: Settings > Pages. Quien configura el origen necesita admin o 
 
 Dos orígenes:
 
-1. **Deploy from a branch**: cualquier rama; carpeta `/` o `/docs`. Recomendado si no hace falta controlar el build.
-2. **GitHub Actions**: recomendado si el build no es Jekyll o no se quiere una rama con estáticos compilados.
+1. **Deploy from a branch**: docs permiten cualquier rama; carpeta `/` o `/docs`. Recomendado si no hace falta controlar el build. En este portfolio la rama publicada es siempre `master`.
+2. **GitHub Actions**: recomendado si el build no es Jekyll o no se quiere una rama con estáticos compilados. En este portfolio el trigger de publicación es `master`.
 
 Si se publica desde rama, Pages usa Jekyll por defecto.
 
@@ -221,7 +222,7 @@ Workflow mínimo oficial de HTML estático sin build, del tutorial:
 
 https://docs.github.com/en/get-started/start-your-journey/deploying-your-website-automatically
 
-Ese tutorial usa `on.push.branches: [main]` y `path: '.'`. En este repo la rama actual es `master`: si se usa ese workflow, adaptar el trigger a la rama real.
+Ese tutorial usa `on.push.branches: [main]` y `path: '.'`. En este repo la rama publicada es siempre `master`: el trigger es `master`.
 
 No hay plantilla oficial de Vite en docs de Pages. No presentar un YAML de Vite como oficial.
 
@@ -433,6 +434,7 @@ No ocultar estas contradicciones. Registrar ambos lados y qué página preferir.
 - Troubleshooting 404: debe ser `main` o la default.
   Fuente: https://docs.github.com/en/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites
 - Preferir la página de publishing source; mencionar la otra.
+- En este portfolio la rama publicada es siempre `master`, que es la rama por defecto actual.
 
 ### 2. Archivo de entrada
 
@@ -460,8 +462,8 @@ No ocultar estas contradicciones. Registrar ambos lados y qué página preferir.
 
 - Tutorial get-started asume rama `main` (`on.push.branches: [main]`).
   Fuente: https://docs.github.com/en/get-started/start-your-journey/deploying-your-website-automatically
-- Este repo está en `master`.
-- Si se usa ese workflow, adaptar el trigger a la rama real.
+- Este portfolio publica siempre desde `master`. Todo lo que está en `master` es lo que se publica.
+- Si se usa ese workflow, el trigger es `master`.
 
 ### 6. Archivo `CNAME`
 
