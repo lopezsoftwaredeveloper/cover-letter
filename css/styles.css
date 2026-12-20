@@ -14,7 +14,7 @@
   --measure: 36rem;
   --measure-body: 38rem;
   --page: 68rem;
-  --label-gutter: 7.6rem;
+  --badge-size: 6.85rem;
 }
 
 *,
@@ -152,18 +152,26 @@ body {
   border-left: 1px solid var(--gray-light);
 }
 
-.compare__table {
-  position: relative;
+.compare__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--badge-size);
+  margin-bottom: var(--space-md);
 }
 
-.compare .list li {
-  padding-right: var(--label-gutter);
+.compare__titles {
+  min-width: 0;
+}
+
+.compare__head .support {
+  margin-bottom: 0;
 }
 
 .float-label {
-  position: absolute;
-  inset: 0;
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: flex-end;
   margin: 0;
@@ -179,8 +187,8 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  width: 6.85rem;
-  height: 6.85rem;
+  width: var(--badge-size);
+  height: var(--badge-size);
   padding: 0.55rem 0.4rem;
   border: 1px solid var(--gray-light);
   border-radius: 2.15rem;
@@ -308,16 +316,11 @@ body {
     border-left: 0;
     border-top: 1px solid var(--gray-light);
   }
-
-  .compare .list li {
-    padding-right: 7.15rem;
-  }
 }
 
 @media (max-width: 640px) {
   :root {
     --gutter: 1.35rem;
-    --label-gutter: 7.15rem;
   }
 
   .hero {
