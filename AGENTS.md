@@ -18,6 +18,7 @@ This repository is the GitHub Pages project site for the portfolio.
 
 - Published URL: `https://lopezsoftwaredeveloper.github.io/cover-letter/`
 - Publish only from `master`. Everything on `master` is what gets published.
+- When publishing to master, delete the other branches both locally and on the remote, so only master remains.
 - Do not rename the repository to `lopezsoftwaredeveloper.github.io`. This is a project site, not a user site.
 - The site is static: `index.html`, `css/styles.css`, `js/reveal.js`, and `.nojekyll`.
 - Keep the visible copy in Spanish unless the user corrects it.
