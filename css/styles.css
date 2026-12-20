@@ -130,13 +130,9 @@ body {
   border-top: 1px solid var(--gray-light);
 }
 
-.list--now li {
-  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-  font-weight: 650;
-}
-
 .compare__note {
-  width: min(100%, 68rem);
+  width: 100%;
+  max-width: none;
   margin-top: clamp(2rem, 5vw, 3.25rem);
 }
 
