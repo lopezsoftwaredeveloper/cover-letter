@@ -1,0 +1,68 @@
+:root {
+  --white: #ffffff;
+  --gray-dark: #2f2f2f;
+  --gray-mid: #6b6b6b;
+  --gray-light: #d4d4d4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--white);
+  color: var(--gray-dark);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 85vh;
+  min-height: 85svh;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 6vw, 5.5rem);
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.hero__inner {
+  width: min(100%, 58rem);
+}
+
+.hero__kicker {
+  margin: 0 0 1rem;
+  color: var(--gray-mid);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  letter-spacing: 0.04em;
+}
+
+.hero__title {
+  margin: 0 0 1.25rem;
+  color: var(--gray-dark);
+  font-size: clamp(2rem, 6.4vw, 4.25rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.hero__subtitle {
+  margin: 0;
+  max-width: 38rem;
+  color: var(--gray-mid);
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 82vh;
+    min-height: 82svh;
+    align-items: flex-end;
+    padding-bottom: clamp(2.5rem, 10vh, 4.5rem);
+  }
+}
