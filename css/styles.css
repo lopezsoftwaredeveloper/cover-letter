@@ -3,6 +3,7 @@
   --gray-dark: #2f2f2f;
   --gray-mid: #6b6b6b;
   --gray-light: #d4d4d4;
+  --gray-wash: #f8f8f8;
   --gutter: clamp(1.35rem, 6vw, 5rem);
   --space-2xs: 0.4rem;
   --space-xs: 0.7rem;
@@ -41,10 +42,17 @@ body {
 .compare,
 .role,
 .proposal,
-.offer {
+.offer,
+.footer {
   padding-left: var(--gutter);
   padding-right: var(--gutter);
   background: var(--white);
+}
+
+.hero,
+.role,
+.footer {
+  background: var(--gray-wash);
 }
 
 .hero {
@@ -54,7 +62,7 @@ body {
   min-height: 85svh;
   padding-top: 7.75rem;
   padding-bottom: clamp(2.5rem, 7vw, 5.5rem);
-  border-bottom: 1px solid var(--gray-light);
+  border-bottom: 1px solid var(--gray-wash);
 }
 
 .hero__inner,
@@ -133,7 +141,7 @@ body {
 .compare {
   padding-top: var(--space-2xl);
   padding-bottom: var(--space-2xl);
-  border-bottom: 1px solid var(--gray-light);
+  border-bottom: 1px solid var(--gray-wash);
 }
 
 .compare__grid {
@@ -279,7 +287,7 @@ body {
 .proposal {
   padding-top: var(--space-2xl);
   padding-bottom: var(--space-md);
-  border-top: 1px solid var(--gray-light);
+  border-top: 1px solid var(--gray-wash);
 }
 
 .proposal .display {
@@ -289,7 +297,7 @@ body {
 .offer {
   padding-top: var(--space-xl);
   padding-bottom: var(--space-xl);
-  border-top: 1px solid var(--gray-light);
+  border-top: 1px solid var(--gray-wash);
 }
 
 .proposal + .offer {
@@ -307,6 +315,34 @@ body {
 
 .offer .body {
   max-width: var(--measure-body);
+}
+
+.footer {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-top: 1px solid var(--gray-wash);
+}
+
+.footer__inner {
+  width: min(100%, var(--page));
+}
+
+.footer .heading {
+  margin-bottom: var(--space-md);
+}
+
+.footer .body {
+  max-width: var(--measure-body);
+}
+
+.footer a {
+  color: var(--gray-mid);
+  text-decoration: underline;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--gray-dark);
+  outline-offset: 3px;
 }
 
 .reel-slot {
@@ -474,7 +510,8 @@ body {
   }
 
   .offer,
-  .compare {
+  .compare,
+  .footer {
     padding-top: var(--space-xl);
     padding-bottom: var(--space-xl);
   }
