@@ -422,6 +422,7 @@ body {
 @media (max-width: 800px) {
   body {
     padding-bottom: calc(30svh + 1.75rem + env(safe-area-inset-bottom));
+    background: var(--gray-wash);
   }
 
   .reel-slot {
