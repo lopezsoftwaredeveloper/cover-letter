@@ -23,7 +23,16 @@
       </div>
     </header>
 
-    <section class="compare" aria-labelledby="compare-antes">
+    <div class="reel-slot" id="reel-slot">
+      <div class="reel" id="reel">
+        <video id="reel-video" playsinline preload="metadata" poster="videos/preview.jpg" src="videos/coverletter.mp4"></video>
+        <button class="reel__play" id="reel-play" type="button">Reproducir</button>
+      </div>
+    </div>
+
+    <section class="compare" aria-labelledby="compare-title">
+      <h2 class="heading compare__title" id="compare-title">La inteligencia artificial nos brinda nuevas oportunidades</h2>
+      <p class="body compare__note">La IA cambió el mundo del software abaratando enormemente el esfuerzo humano para llegar a un objetivo.</p>
       <div class="compare__grid">
         <article class="compare__col">
           <div class="compare__head">
@@ -39,9 +48,9 @@
             </p>
           </div>
           <ul class="list">
-            <li>Dueño del proyecto</li>
+            <li>Líder del proyecto</li>
             <li>Analista funcional</li>
-            <li>Calidad y testeo</li>
+            <li>Analista de calidad y testeo</li>
             <li>Desarrollador de software</li>
             <li>Diseñador de interfaces y experiencia de usuario</li>
           </ul>
@@ -61,14 +70,19 @@
             </p>
           </div>
           <ul class="list">
-            <li>Conocer el problema</li>
-            <li>Saber cómo resolverlo</li>
-            <li>Inteligencia artificial</li>
+            <li>Conoce el problema</li>
+            <li>Sabe cómo resolverlo</li>
+            <li>
+              Inteligencia artificial:
+              <ul class="list list--nested">
+                <li>Desarrolla el software</li>
+                <li>Diseña las interfaces y la experiencia de usuario</li>
+                <li>Ejecuta el análisis de calidad y testeo</li>
+              </ul>
+            </li>
           </ul>
         </article>
       </div>
-
-      <p class="body compare__note">La inteligencia artificial cambió el mundo del software abaratando enormemente el esfuerzo humano para llegar al objetivo.</p>
     </section>
 
     <section class="role">
@@ -116,5 +130,6 @@
     </section>
 
     <script src="js/reveal.js"></script>
+    <script src="js/reel.js"></script>
   </body>
 </html>
