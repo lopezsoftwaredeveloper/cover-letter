@@ -1,7 +1,7 @@
 (function () {
   var AXIS_START = 2015;
   var AXIS_YEARS = 12;
-  var LABEL_GAP = 25;
+  var LABEL_GAP = 12.5;
   var BAND_REM = 6.6;
   var EMPTY_RATIO = 0.3;
   var root = document.getElementById("experience-timeline");
