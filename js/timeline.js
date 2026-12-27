@@ -10,6 +10,7 @@
   var axisOffsets = [];
   var axisTotal = 0;
   var bandBoosts = {};
+  var mobileLabelGap = 4;
 
   if (!root) return;
 
@@ -237,81 +238,6 @@
     });
   }
 
-  function bandCovered(item, band) {
-    var education = item.classList.contains("timeline__item--education");
-    var lane = Number(item.getAttribute("data-lane") || "0");
-
-    return items.some(function (other) {
-      var otherSpan;
-      var otherEducation;
-      var otherLane;
-
-      if (other === item) return false;
-      otherSpan = yearSpan(other);
-      if (band < otherSpan.startBand || band >= otherSpan.endBand) return false;
-
-      otherEducation = other.classList.contains("timeline__item--education");
-      otherLane = Number(other.getAttribute("data-lane") || "0");
-
-      if (education) return otherEducation && otherLane > lane;
-      if (otherEducation) return true;
-      return otherLane > lane;
-    });
-  }
-
-  function firstOpenBand(item, span) {
-    var band;
-    var fallback = null;
-    var labelHeight = item.querySelector(".timeline__label").offsetHeight;
-
-    for (band = span.startBand; band < span.endBand; band += 1) {
-      if (bandCovered(item, band)) continue;
-      if (fallback === null) fallback = band;
-      if (!axisBands.length || axisBands[band] >= labelHeight) return band;
-    }
-
-    return fallback;
-  }
-
-  function labelsOverlap(a, b) {
-    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-  }
-
-  function stackMobileLabels() {
-    var placed = [];
-
-    items.forEach(function (item) {
-      var label = item.querySelector(".timeline__label");
-      var span = yearSpan(item);
-      var stacked =
-        item.classList.contains("timeline__item--education") &&
-        stackedEducation(item, span).length > 1;
-      var rect = label.getBoundingClientRect();
-      var guard = 0;
-
-      if (stacked) {
-        placed.push(rect);
-        return;
-      }
-
-      while (
-        guard < 12 &&
-        placed.some(function (other) {
-          return labelsOverlap(rect, other);
-        })
-      ) {
-        var blocker = placed.filter(function (other) {
-          return labelsOverlap(rect, other);
-        })[0];
-        label.style.top = label.offsetTop + (blocker.bottom - rect.top + 4) + "px";
-        rect = label.getBoundingClientRect();
-        guard += 1;
-      }
-
-      placed.push(rect);
-    });
-  }
-
   function remPx() {
     return parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
   }
@@ -327,10 +253,66 @@
     return marks;
   }
 
-  function buildMobileAxis() {
+  function labelHeight(item) {
+    var rect = item.querySelector(".timeline__label").getBoundingClientRect();
+    return Math.max(rect.height, 1);
+  }
+
+  function itemsStartingInYear(year) {
+    return items.filter(function (item) {
+      return Number(item.getAttribute("data-start")) === year;
+    });
+  }
+
+  function measuredLabelHeight() {
+    var height = 0;
+
+    items.forEach(function (item) {
+      height = Math.max(height, labelHeight(item));
+    });
+
+    return height || 38.61;
+  }
+
+  function measureMobileLabelGap() {
+    var excelencia = null;
+    var sanAntonio = null;
+    var gap;
+
+    items.forEach(function (item) {
+      var name = item.querySelector(".timeline__name");
+      var text = name ? name.textContent : "";
+      if (text.indexOf("Excelencia Salud") === 0) excelencia = item;
+      if (text.indexOf("San Antonio Salud") === 0) sanAntonio = item;
+    });
+
+    if (!excelencia || !sanAntonio) return mobileLabelGap;
+
+    gap =
+      sanAntonio.querySelector(".timeline__label").getBoundingClientRect().top -
+      excelencia.querySelector(".timeline__label").getBoundingClientRect().bottom;
+
+    return gap > 0 ? gap : mobileLabelGap;
+  }
+
+  function milestoneBandHeight(year, useMeasured) {
+    var starters = itemsStartingInYear(year);
+    var height = 0;
+    var fallback = measuredLabelHeight() + mobileLabelGap;
+
+    if (!useMeasured) return BAND_REM * remPx();
+    if (!starters.length) return fallback;
+
+    starters.forEach(function (item) {
+      height += labelHeight(item) + mobileLabelGap;
+    });
+
+    return height;
+  }
+
+  function buildMobileAxis(useMeasured) {
     var marks = milestoneYears();
-    var full = BAND_REM * remPx();
-    var empty = full * EMPTY_RATIO;
+    var empty = BAND_REM * remPx() * EMPTY_RATIO;
     var i;
     var year;
     var height;
@@ -341,7 +323,7 @@
 
     for (i = 0; i < AXIS_YEARS; i += 1) {
       year = AXIS_START + i;
-      height = marks[year] ? full : empty;
+      height = marks[year] ? milestoneBandHeight(year, useMeasured) : empty;
       if (bandBoosts[year]) height = Math.max(height, bandBoosts[year]);
       axisOffsets.push(axisTotal);
       axisBands.push(height);
@@ -393,7 +375,7 @@
       });
     } else {
       mins = stack.map(function (peer) {
-        return Math.max(peer.querySelector(".timeline__label").offsetHeight, 1);
+        return labelHeight(peer) + mobileLabelGap;
       });
       mins.forEach(function (height) {
         sum += height;
@@ -424,7 +406,6 @@
       var education = item.classList.contains("timeline__item--education");
       var left = 0;
       var width = 100;
-      var openBand;
       var stack;
       var stackIndex;
       var metrics;
@@ -453,9 +434,52 @@
       } else {
         bar.style.top = axis.start * 100 + "%";
         bar.style.height = (axis.end - axis.start) * 100 + "%";
-        openBand = firstOpenBand(item, span);
-        label.style.top = axisStart(openBand === null ? span.startBand : openBand) * 100 + "%";
+        label.style.top = axis.start * 100 + "%";
       }
+    });
+  }
+
+  function stackMobileStartLabels(useLegacyPad) {
+    var groups = {};
+    var rootTop = itemsRoot.getBoundingClientRect().top;
+
+    items.forEach(function (item) {
+      var year = Number(item.getAttribute("data-start"));
+      if (!groups[year]) groups[year] = [];
+      groups[year].push(item);
+    });
+
+    Object.keys(groups).forEach(function (year) {
+      var group = groups[year];
+      var educationStack;
+      var previous;
+      var previousRect;
+      var label;
+      var rect;
+
+      if (group.length < 2) return;
+
+      educationStack =
+        group[0].classList.contains("timeline__item--education") &&
+        stackedEducation(group[0], yearSpan(group[0])).length > 1;
+      if (educationStack) return;
+
+      group[0].querySelector(".timeline__label").style.top =
+        axisOffsets[Number(year) - AXIS_START] + "px";
+
+      group.forEach(function (item, index) {
+        if (index === 0) return;
+        previous = group[index - 1].querySelector(".timeline__label");
+        label = item.querySelector(".timeline__label");
+        previousRect = previous.getBoundingClientRect();
+        rect = label.getBoundingClientRect();
+
+        if (useLegacyPad) {
+          label.style.top = label.offsetTop + (previousRect.bottom - rect.top + 4) + "px";
+        } else {
+          label.style.top = previousRect.bottom - rootTop + mobileLabelGap + "px";
+        }
+      });
     });
   }
 
@@ -480,7 +504,7 @@
       groups[key] = true;
 
       stack.forEach(function (peer) {
-        needed += peer.querySelector(".timeline__label").offsetHeight;
+        needed += labelHeight(peer) + mobileLabelGap;
       });
 
       year = AXIS_START + span.startBand;
@@ -501,18 +525,23 @@
   function layoutMobile() {
     root.classList.remove("timeline--compact");
     bandBoosts = {};
+    mobileLabelGap = 4;
     assignLanes("work");
     assignLanes("education");
-    buildMobileAxis();
+    buildMobileAxis(false);
     applyMobileAxis();
     placeMobileItems(false);
+    stackMobileStartLabels(true);
 
-    growStackedEducationYears();
-    buildMobileAxis();
+    mobileLabelGap = measureMobileLabelGap();
+    buildMobileAxis(true);
     applyMobileAxis();
+    if (growStackedEducationYears()) {
+      buildMobileAxis(true);
+      applyMobileAxis();
+    }
     placeMobileItems(true);
-
-    stackMobileLabels();
+    stackMobileStartLabels(false);
   }
 
   function layout() {
