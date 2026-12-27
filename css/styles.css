@@ -781,6 +781,7 @@ body {
   .timeline__item--work .timeline__label {
     background: var(--gray-mid);
     color: var(--white);
+    padding-bottom: 0.78rem;
   }
 
   .timeline__item--education .timeline__label {

@@ -422,8 +422,8 @@
       var metrics;
 
       if (education) {
-        left = 10;
-        width = 90;
+        left = 15;
+        width = 85;
       }
 
       item.classList.toggle("is-overlap", startsOverEarlierBar(item, span));
