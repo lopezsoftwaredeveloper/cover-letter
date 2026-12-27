@@ -588,11 +588,15 @@ body {
     font-weight: 700;
   }
 
+  .timeline__years span {
+    text-align: center;
+  }
+
   .timeline::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 1;
     pointer-events: none;
     background-image:
       repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
@@ -647,12 +651,14 @@ body {
     transform: rotate(180deg);
     font-size: calc(0.68rem + 2pt);
     font-weight: 700;
+    text-align: center;
   }
 
   .timeline__bar {
     position: absolute;
     top: 0;
     bottom: 0;
+    z-index: 2;
   }
 
   .timeline__label {
