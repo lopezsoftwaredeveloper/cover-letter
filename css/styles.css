@@ -633,6 +633,7 @@ body {
 
 @media (max-width: 800px) {
   .timeline {
+    --timeline-tail: 0;
     position: relative;
     padding-left: 2.55rem;
     padding-bottom: var(--timeline-tail);
