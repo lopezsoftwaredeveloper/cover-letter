@@ -577,6 +577,55 @@ body {
 }
 
 @media (min-width: 801px) {
+  .timeline {
+    position: relative;
+  }
+
+  .timeline__years {
+    position: relative;
+    z-index: 3;
+    font-size: calc(0.72rem + 2pt);
+    font-weight: 700;
+  }
+
+  .timeline::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px);
+    background-size: 1px 100%;
+    background-repeat: no-repeat;
+    background-position:
+      0 0,
+      calc(100% * 1 / 12) 0,
+      calc(100% * 2 / 12) 0,
+      calc(100% * 3 / 12) 0,
+      calc(100% * 4 / 12) 0,
+      calc(100% * 5 / 12) 0,
+      calc(100% * 6 / 12) 0,
+      calc(100% * 7 / 12) 0,
+      calc(100% * 8 / 12) 0,
+      calc(100% * 9 / 12) 0,
+      calc(100% * 10 / 12) 0,
+      calc(100% * 11 / 12) 0,
+      100% 0;
+  }
+
   .timeline__item + .timeline__item {
     margin-top: 0.45rem;
   }
@@ -589,14 +638,15 @@ body {
   }
 
   .timeline--compact .timeline__years {
-    height: 2.85rem;
+    height: 3.15rem;
     align-items: end;
   }
 
   .timeline--compact .timeline__years span {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
-    font-size: 0.68rem;
+    font-size: calc(0.68rem + 2pt);
+    font-weight: 700;
   }
 
   .timeline__bar {
@@ -608,7 +658,7 @@ body {
   .timeline__label {
     position: absolute;
     top: 50%;
-    z-index: 1;
+    z-index: 3;
     max-width: calc(100% - 25px);
     color: var(--gray-dark);
     font-size: 0.92rem;
