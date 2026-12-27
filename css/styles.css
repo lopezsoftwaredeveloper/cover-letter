@@ -735,6 +735,10 @@ body {
     outline: 1px solid var(--white);
   }
 
+  .timeline__item--education .timeline__bar {
+    outline: none;
+  }
+
   .timeline__item.is-overlap .timeline__bar,
   .timeline__item.is-overlap .timeline__label {
     border-top: 1px solid var(--white);
@@ -743,6 +747,7 @@ body {
   .timeline__item--work[data-lane="1"] .timeline__bar,
   .timeline__item--work[data-lane="1"] .timeline__label {
     z-index: 2;
+    border-top: 0;
   }
 
   .timeline__item--education .timeline__bar,
@@ -784,6 +789,7 @@ body {
   }
 
   .timeline__span {
+    display: none;
     margin-top: 0.12rem;
     font-size: 0.66rem;
     opacity: 0.92;
