@@ -73,6 +73,38 @@
     });
   }
 
+  function textBounds(label) {
+    var name = label.querySelector(".timeline__name") || label;
+    var range = document.createRange();
+    var rects;
+    var bounds = null;
+    var i;
+    var rect;
+
+    range.selectNodeContents(name);
+    rects = range.getClientRects();
+
+    for (i = 0; i < rects.length; i += 1) {
+      rect = rects[i];
+      if (rect.width === 0 && rect.height === 0) continue;
+      if (!bounds) {
+        bounds = {
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+        };
+      } else {
+        if (rect.left < bounds.left) bounds.left = rect.left;
+        if (rect.right > bounds.right) bounds.right = rect.right;
+        if (rect.top < bounds.top) bounds.top = rect.top;
+        if (rect.bottom > bounds.bottom) bounds.bottom = rect.bottom;
+      }
+    }
+
+    return bounds || label.getBoundingClientRect();
+  }
+
   function placeDesktopLabel(item) {
     var track = item.querySelector(".timeline__track");
     var bar = item.querySelector(".timeline__bar");
@@ -87,9 +119,16 @@
     var fitsRight;
     var fitsLeft;
     var placeRight;
+    var free;
+    var bounds;
+    var barRect;
+    var labelRect;
+    var shift;
 
     label.style.whiteSpace = "nowrap";
+    label.style.overflowWrap = "";
     label.style.maxWidth = "";
+    label.style.width = "";
     labelWidth = label.offsetWidth;
     need = labelWidth + LABEL_GAP;
     fitsRight = spaceRight >= need;
@@ -101,15 +140,44 @@
     else placeRight = spaceRight >= spaceLeft;
 
     if (!fitsRight && !fitsLeft) {
+      free = Math.max(0, (placeRight ? spaceRight : spaceLeft) - LABEL_GAP);
       label.style.whiteSpace = "normal";
-      label.style.maxWidth = Math.max(0, (placeRight ? spaceRight : spaceLeft) - LABEL_GAP) + "px";
-      labelWidth = label.offsetWidth;
+      label.style.overflowWrap = "anywhere";
+      label.style.maxWidth = free + "px";
+      bounds = textBounds(label);
+      labelWidth = Math.ceil(bounds.right - bounds.left);
+      label.style.width = labelWidth + "px";
     }
 
     if (placeRight) {
       label.style.left = barRight + LABEL_GAP + "px";
     } else {
       label.style.left = Math.max(0, barLeft - LABEL_GAP - labelWidth) + "px";
+    }
+
+    bounds = textBounds(label);
+    barRect = bar.getBoundingClientRect();
+    labelRect = label.getBoundingClientRect();
+    if (placeRight) {
+      shift = barRect.right + LABEL_GAP - Math.min(bounds.left, labelRect.left);
+    } else {
+      shift = barRect.left - LABEL_GAP - Math.max(bounds.right, labelRect.right);
+    }
+    label.style.left = (parseFloat(label.style.left) || 0) + shift + "px";
+
+    bounds = textBounds(label);
+    barRect = bar.getBoundingClientRect();
+    labelRect = label.getBoundingClientRect();
+    if (
+      Math.min(bounds.left, labelRect.left) < barRect.right &&
+      Math.max(bounds.right, labelRect.right) > barRect.left
+    ) {
+      if (placeRight) {
+        label.style.left = barRight + LABEL_GAP + "px";
+      } else {
+        label.style.left =
+          Math.max(0, barLeft - LABEL_GAP - Math.max(bounds.right - bounds.left, labelRect.width)) + "px";
+      }
     }
 
     track.style.minHeight = Math.max(41, label.offsetHeight + 10) + "px";
@@ -128,7 +196,7 @@
       item.removeAttribute("data-lane");
       track.style.minHeight = "";
       clearInline(bar, ["top", "height", "left", "width", "right"]);
-      clearInline(label, ["top", "height", "left", "width", "right", "bottom", "maxWidth", "whiteSpace"]);
+      clearInline(label, ["top", "height", "left", "width", "right", "bottom", "maxWidth", "whiteSpace", "overflowWrap"]);
       label.classList.remove("is-vertical");
 
       bar.style.left = span.start * 100 + "%";
@@ -232,13 +300,10 @@
           left = 10;
           width = 90;
         }
-      } else if (lane > 0) {
-        left = 10;
-        width = 90;
       }
 
       clearInline(bar, ["top", "height", "left", "width", "right"]);
-      clearInline(label, ["top", "height", "left", "width", "right", "bottom", "maxWidth", "whiteSpace"]);
+      clearInline(label, ["top", "height", "left", "width", "right", "bottom", "maxWidth", "whiteSpace", "overflowWrap"]);
       label.classList.remove("is-vertical");
 
       bar.style.top = span.start * 100 + "%";

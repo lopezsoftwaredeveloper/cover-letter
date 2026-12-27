@@ -614,6 +614,7 @@ body {
     font-size: 0.92rem;
     line-height: 1.25;
     white-space: nowrap;
+    overflow-wrap: anywhere;
     transform: translateY(-50%);
   }
 
