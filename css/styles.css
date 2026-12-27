@@ -599,23 +599,20 @@ body {
     z-index: 1;
     pointer-events: none;
     background-image:
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px);
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px);
     background-size: 1px 100%;
     background-repeat: no-repeat;
     background-position:
-      0 0,
       calc(100% * 1 / 12) 0,
       calc(100% * 2 / 12) 0,
       calc(100% * 3 / 12) 0,
@@ -626,8 +623,7 @@ body {
       calc(100% * 8 / 12) 0,
       calc(100% * 9 / 12) 0,
       calc(100% * 10 / 12) 0,
-      calc(100% * 11 / 12) 0,
-      100% 0;
+      calc(100% * 11 / 12) 0;
   }
 
   .timeline__item + .timeline__item {
@@ -693,7 +689,7 @@ body {
     position: relative;
     padding-left: 2.55rem;
     padding-bottom: var(--timeline-tail);
-    background: var(--gray-wash);
+    background: var(--white);
   }
 
   .timeline__years {
@@ -706,7 +702,8 @@ body {
     width: 2.35rem;
     margin: 0;
     font-size: 0.7rem;
-    background: var(--gray-wash);
+    font-weight: 700;
+    background: var(--white);
   }
 
   .timeline__years span {
@@ -718,7 +715,7 @@ body {
   .timeline__items {
     position: relative;
     height: calc(var(--timeline-band) * var(--timeline-years));
-    background: var(--gray-wash);
+    background: var(--white);
   }
 
   .timeline__item,
