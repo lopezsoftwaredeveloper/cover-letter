@@ -599,19 +599,19 @@ body {
     z-index: 1;
     pointer-events: none;
     background-image:
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px);
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--gray-mid) 0 2px, transparent 2px 5px);
     background-size: 1px 100%;
     background-repeat: no-repeat;
     background-position:
@@ -637,7 +637,7 @@ body {
   .timeline__track {
     position: relative;
     min-height: 2.55rem;
-    background: var(--gray-wash);
+    background: var(--gray-light);
     border: 1px solid var(--gray-light);
   }
 
@@ -716,6 +716,7 @@ body {
   .timeline__items {
     position: relative;
     height: calc(var(--timeline-band) * var(--timeline-years));
+    background: var(--gray-light);
   }
 
   .timeline__item,
