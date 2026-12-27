@@ -651,7 +651,9 @@ body {
   }
 
   .timeline__years span {
-    flex: 1 1 0;
+    flex: 0 0 auto;
+    height: var(--timeline-band);
+    min-height: 0;
   }
 
   .timeline__items {

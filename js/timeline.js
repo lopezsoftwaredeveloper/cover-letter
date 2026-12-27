@@ -2,19 +2,32 @@
   var AXIS_START = 2015;
   var AXIS_YEARS = 12;
   var LABEL_GAP = 25;
+  var BAND_REM = 6.6;
+  var EMPTY_RATIO = 0.3;
   var root = document.getElementById("experience-timeline");
   var desktop = window.matchMedia("(min-width: 801px)");
+  var axisBands = [];
+  var axisOffsets = [];
+  var axisTotal = 0;
+  var bandBoosts = {};
 
   if (!root) return;
 
   var items = Array.prototype.slice.call(root.querySelectorAll(".timeline__item"));
+  var yearLabels = Array.prototype.slice.call(root.querySelectorAll(".timeline__years span"));
+  var itemsRoot = root.querySelector(".timeline__items");
 
   function yearSpan(item) {
     var startYear = Number(item.getAttribute("data-start"));
     var endYear = Number(item.getAttribute("data-end"));
     var current = item.getAttribute("data-current") === "true";
+    var endExclusive = item.getAttribute("data-end-exclusive") === "true";
     var startBand = startYear - AXIS_START;
-    var endBand = current ? AXIS_YEARS : endYear - AXIS_START + 1;
+    var endBand = current
+      ? AXIS_YEARS
+      : endExclusive
+        ? endYear - AXIS_START
+        : endYear - AXIS_START + 1;
 
     return {
       startYear: startYear,
@@ -183,8 +196,17 @@
     track.style.minHeight = Math.max(41, label.offsetHeight + 10) + "px";
   }
 
+  function resetMobileAxis() {
+    itemsRoot.style.height = "";
+    yearLabels.forEach(function (label) {
+      label.style.height = "";
+      label.style.flex = "";
+    });
+  }
+
   function layoutDesktop() {
     var years = root.querySelector(".timeline__years");
+    resetMobileAxis();
     root.classList.toggle("timeline--compact", years.clientWidth / AXIS_YEARS < 28);
 
     items.forEach(function (item) {
@@ -206,12 +228,12 @@
     items.forEach(placeDesktopLabel);
   }
 
-  function educationPeers(item, span) {
+  function stackedEducation(item, span) {
     return items.filter(function (other) {
-      return (
-        other.classList.contains("timeline__item--education") &&
-        isConcurrent(span, yearSpan(other))
-      );
+      var otherSpan;
+      if (!other.classList.contains("timeline__item--education")) return false;
+      otherSpan = yearSpan(other);
+      return otherSpan.startBand === span.startBand && otherSpan.endBand === span.endBand;
     });
   }
 
@@ -239,10 +261,16 @@
 
   function firstOpenBand(item, span) {
     var band;
+    var fallback = null;
+    var labelHeight = item.querySelector(".timeline__label").offsetHeight;
+
     for (band = span.startBand; band < span.endBand; band += 1) {
-      if (!bandCovered(item, band)) return band;
+      if (bandCovered(item, band)) continue;
+      if (fallback === null) fallback = band;
+      if (!axisBands.length || axisBands[band] >= labelHeight) return band;
     }
-    return null;
+
+    return fallback;
   }
 
   function labelsOverlap(a, b) {
@@ -254,8 +282,17 @@
 
     items.forEach(function (item) {
       var label = item.querySelector(".timeline__label");
+      var span = yearSpan(item);
+      var stacked =
+        item.classList.contains("timeline__item--education") &&
+        stackedEducation(item, span).length > 1;
       var rect = label.getBoundingClientRect();
       var guard = 0;
+
+      if (stacked) {
+        placed.push(rect);
+        return;
+      }
 
       while (
         guard < 12 &&
@@ -275,47 +312,205 @@
     });
   }
 
-  function layoutMobile() {
-    root.classList.remove("timeline--compact");
-    assignLanes("work");
-    assignLanes("education");
+  function remPx() {
+    return parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+  }
 
+  function milestoneYears() {
+    var marks = {};
+
+    items.forEach(function (item) {
+      marks[Number(item.getAttribute("data-start"))] = true;
+      marks[Number(item.getAttribute("data-end"))] = true;
+    });
+
+    return marks;
+  }
+
+  function buildMobileAxis() {
+    var marks = milestoneYears();
+    var full = BAND_REM * remPx();
+    var empty = full * EMPTY_RATIO;
+    var i;
+    var year;
+    var height;
+
+    axisBands = [];
+    axisOffsets = [];
+    axisTotal = 0;
+
+    for (i = 0; i < AXIS_YEARS; i += 1) {
+      year = AXIS_START + i;
+      height = marks[year] ? full : empty;
+      if (bandBoosts[year]) height = Math.max(height, bandBoosts[year]);
+      axisOffsets.push(axisTotal);
+      axisBands.push(height);
+      axisTotal += height;
+    }
+  }
+
+  function applyMobileAxis() {
+    itemsRoot.style.height = axisTotal + "px";
+    yearLabels.forEach(function (label, index) {
+      label.style.flex = "0 0 auto";
+      label.style.height = axisBands[index] + "px";
+    });
+  }
+
+  function axisStart(band) {
+    return axisOffsets[band] / axisTotal;
+  }
+
+  function axisEnd(band) {
+    if (band >= AXIS_YEARS) return 1;
+    return (axisOffsets[band] + axisBands[band]) / axisTotal;
+  }
+
+  function spanOnAxis(span) {
+    return {
+      start: axisStart(span.startBand),
+      end: span.current ? 1 : axisEnd(span.endBand - 1),
+    };
+  }
+
+  function stackedBarMetrics(stack, span, useMeasured) {
+    var stackTop = axisOffsets[span.startBand];
+    var stackHeight = 0;
+    var band;
+    var mins;
+    var sum = 0;
+    var extra;
+    var heights;
+    var i;
+
+    for (band = span.startBand; band < span.endBand; band += 1) {
+      stackHeight += axisBands[band];
+    }
+
+    if (!useMeasured) {
+      heights = stack.map(function () {
+        return stackHeight / stack.length;
+      });
+    } else {
+      mins = stack.map(function (peer) {
+        return Math.max(peer.querySelector(".timeline__label").offsetHeight, 1);
+      });
+      mins.forEach(function (height) {
+        sum += height;
+      });
+      extra = Math.max(0, stackHeight - sum);
+      heights = mins.map(function (height) {
+        return height + extra / stack.length;
+      });
+    }
+
+    return {
+      top: stackTop,
+      heights: heights,
+      offsetFor: function (index) {
+        var value = 0;
+        for (i = 0; i < index; i += 1) value += heights[i];
+        return value;
+      },
+    };
+  }
+
+  function placeMobileItems(useMeasured) {
     items.forEach(function (item) {
       var bar = item.querySelector(".timeline__bar");
       var label = item.querySelector(".timeline__label");
       var span = yearSpan(item);
-      var lane = Number(item.getAttribute("data-lane") || "0");
+      var axis = spanOnAxis(span);
       var education = item.classList.contains("timeline__item--education");
       var left = 0;
       var width = 100;
       var openBand;
-      var peers;
+      var stack;
+      var stackIndex;
+      var metrics;
 
       if (education) {
-        peers = educationPeers(item, span);
-        if (peers.length > 1) {
-          width = 90 / peers.length;
-          left = 10 + lane * width;
-        } else {
-          left = 10;
-          width = 90;
-        }
+        left = 10;
+        width = 90;
       }
 
       clearInline(bar, ["top", "height", "left", "width", "right"]);
       clearInline(label, ["top", "height", "left", "width", "right", "bottom", "maxWidth", "whiteSpace", "overflowWrap"]);
       label.classList.remove("is-vertical");
 
-      bar.style.top = span.start * 100 + "%";
-      bar.style.height = (span.end - span.start) * 100 + "%";
       bar.style.left = left + "%";
       bar.style.width = width + "%";
-
-      openBand = firstOpenBand(item, span);
-      label.style.top = ((openBand === null ? span.startBand : openBand) / AXIS_YEARS) * 100 + "%";
       label.style.left = left + "%";
       label.style.width = width + "%";
+
+      stack = education ? stackedEducation(item, span) : [];
+      if (stack.length > 1) {
+        stackIndex = stack.indexOf(item);
+        metrics = stackedBarMetrics(stack, span, useMeasured);
+        bar.style.top = ((metrics.top + metrics.offsetFor(stackIndex)) / axisTotal) * 100 + "%";
+        bar.style.height = (metrics.heights[stackIndex] / axisTotal) * 100 + "%";
+        label.style.top = bar.style.top;
+      } else {
+        bar.style.top = axis.start * 100 + "%";
+        bar.style.height = (axis.end - axis.start) * 100 + "%";
+        openBand = firstOpenBand(item, span);
+        label.style.top = axisStart(openBand === null ? span.startBand : openBand) * 100 + "%";
+      }
     });
+  }
+
+  function growStackedEducationYears() {
+    var groups = {};
+    var changed = false;
+
+    items.forEach(function (item) {
+      var span = yearSpan(item);
+      var stack;
+      var key;
+      var year;
+      var needed = 0;
+      var current;
+
+      if (!item.classList.contains("timeline__item--education")) return;
+      stack = stackedEducation(item, span);
+      if (stack.length < 2) return;
+
+      key = span.startBand + ":" + span.endBand;
+      if (groups[key]) return;
+      groups[key] = true;
+
+      stack.forEach(function (peer) {
+        needed += peer.querySelector(".timeline__label").offsetHeight;
+      });
+
+      year = AXIS_START + span.startBand;
+      current = 0;
+      for (var band = span.startBand; band < span.endBand; band += 1) {
+        current += axisBands[band];
+      }
+
+      if (needed > current + 0.5) {
+        bandBoosts[year] = needed;
+        changed = true;
+      }
+    });
+
+    return changed;
+  }
+
+  function layoutMobile() {
+    root.classList.remove("timeline--compact");
+    bandBoosts = {};
+    assignLanes("work");
+    assignLanes("education");
+    buildMobileAxis();
+    applyMobileAxis();
+    placeMobileItems(false);
+
+    growStackedEducationYears();
+    buildMobileAxis();
+    applyMobileAxis();
+    placeMobileItems(true);
 
     stackMobileLabels();
   }
