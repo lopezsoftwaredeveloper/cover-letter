@@ -11,6 +11,7 @@
   var axisTotal = 0;
   var bandBoosts = {};
   var mobileLabelGap = 4;
+  var mobileBandPad = 10;
 
   if (!root) return;
 
@@ -298,7 +299,7 @@
   function milestoneBandHeight(year, useMeasured) {
     var starters = itemsStartingInYear(year);
     var height = 0;
-    var fallback = measuredLabelHeight() + mobileLabelGap;
+    var fallback = measuredLabelHeight() + mobileLabelGap + mobileBandPad;
 
     if (!useMeasured) return BAND_REM * remPx();
     if (!starters.length) return fallback;
@@ -307,7 +308,7 @@
       height += labelHeight(item) + mobileLabelGap;
     });
 
-    return height;
+    return height + mobileBandPad;
   }
 
   function buildMobileAxis(useMeasured) {
@@ -506,6 +507,7 @@
       stack.forEach(function (peer) {
         needed += labelHeight(peer) + mobileLabelGap;
       });
+      needed += mobileBandPad;
 
       year = AXIS_START + span.startBand;
       current = 0;
