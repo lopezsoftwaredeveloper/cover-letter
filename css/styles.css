@@ -679,6 +679,11 @@ body {
     outline: 1px solid var(--white);
   }
 
+  .timeline__item.is-overlap .timeline__bar,
+  .timeline__item.is-overlap .timeline__label {
+    border-top: 1px solid var(--white);
+  }
+
   .timeline__item--work[data-lane="1"] .timeline__bar,
   .timeline__item--work[data-lane="1"] .timeline__label {
     z-index: 2;

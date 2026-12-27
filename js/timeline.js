@@ -46,6 +46,15 @@
     return a.startBand < b.endBand && b.startBand < a.endBand;
   }
 
+  function startsOverEarlierBar(item, span) {
+    return items.some(function (other) {
+      var otherSpan;
+      if (other === item) return false;
+      otherSpan = yearSpan(other);
+      return otherSpan.startBand < span.startBand && otherSpan.endBand > span.startBand;
+    });
+  }
+
   function isHandoff(earlier, later) {
     return later.startYear === earlier.endYear && later.endBand > earlier.endBand;
   }
@@ -218,6 +227,7 @@
       var span = yearSpan(item);
 
       item.removeAttribute("data-lane");
+      item.classList.remove("is-overlap");
       track.style.minHeight = "";
       clearInline(bar, ["top", "height", "left", "width", "right"]);
       clearInline(label, ["top", "height", "left", "width", "right", "bottom", "maxWidth", "whiteSpace", "overflowWrap"]);
@@ -415,6 +425,8 @@
         left = 10;
         width = 90;
       }
+
+      item.classList.toggle("is-overlap", startsOverEarlierBar(item, span));
 
       clearInline(bar, ["top", "height", "left", "width", "right"]);
       clearInline(label, ["top", "height", "left", "width", "right", "bottom", "maxWidth", "whiteSpace", "overflowWrap"]);
