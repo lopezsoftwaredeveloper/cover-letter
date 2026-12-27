@@ -569,11 +569,11 @@ body {
 }
 
 .timeline__item--work .timeline__bar {
-  background: var(--gray-dark);
+  background: var(--gray-mid);
 }
 
 .timeline__item--education .timeline__bar {
-  background: var(--gray-mid);
+  background: var(--gray-light);
 }
 
 @media (min-width: 801px) {
@@ -637,8 +637,8 @@ body {
   .timeline__track {
     position: relative;
     min-height: 2.55rem;
-    background: var(--gray-light);
-    border: 1px solid var(--gray-light);
+    background: var(--gray-wash);
+    border: 1px solid var(--gray-wash);
   }
 
   .timeline--compact .timeline__years {
@@ -693,6 +693,7 @@ body {
     position: relative;
     padding-left: 2.55rem;
     padding-bottom: var(--timeline-tail);
+    background: var(--gray-wash);
   }
 
   .timeline__years {
@@ -705,6 +706,7 @@ body {
     width: 2.35rem;
     margin: 0;
     font-size: 0.7rem;
+    background: var(--gray-wash);
   }
 
   .timeline__years span {
@@ -716,7 +718,7 @@ body {
   .timeline__items {
     position: relative;
     height: calc(var(--timeline-band) * var(--timeline-years));
-    background: var(--gray-light);
+    background: var(--gray-wash);
   }
 
   .timeline__item,
@@ -775,11 +777,13 @@ body {
   }
 
   .timeline__item--work .timeline__label {
-    background: var(--gray-dark);
+    background: var(--gray-mid);
+    color: var(--white);
   }
 
   .timeline__item--education .timeline__label {
-    background: var(--gray-mid);
+    background: var(--gray-light);
+    color: var(--gray-dark);
   }
 
   .timeline__span {
