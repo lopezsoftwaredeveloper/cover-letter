@@ -352,14 +352,21 @@ body {
   font-size: clamp(0.95rem, 1.25vw, 1.05rem);
 }
 
-.stage-table td p {
-  margin: 0;
+.stage-table tbody td {
+  border-top: 0;
+  border-bottom: 0;
 }
 
-.stage-table td p + p {
-  margin-top: var(--space-sm);
-  padding-top: var(--space-sm);
+.stage-table tbody tr:first-child td {
   border-top: 1px solid var(--gray-light);
+}
+
+.stage-table tbody tr:last-child td {
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.stage-table tbody tr + tr td {
+  padding-top: var(--space-xs);
 }
 
 .stage-table tfoot td {
@@ -406,12 +413,51 @@ body {
     border: 0;
   }
 
-  .stage-table tbody td {
-    margin: 0 0 var(--space-md);
-    border: 1px solid var(--gray-light);
+  .stage-table tbody {
+    display: grid;
+    grid-template-columns: 1fr;
   }
 
-  .stage-table tbody td::before {
+  .stage-table tbody tr {
+    display: contents;
+  }
+
+  .stage-table tbody td {
+    margin: 0;
+    border: 1px solid var(--gray-light);
+    border-top: 0;
+    border-bottom: 0;
+  }
+
+  .stage-table tbody tr:nth-child(1) td {
+    border-top: 1px solid var(--gray-light);
+  }
+
+  .stage-table tbody tr:nth-child(1) td:nth-child(1) { order: 1; }
+  .stage-table tbody tr:nth-child(2) td:nth-child(1) { order: 2; }
+  .stage-table tbody tr:nth-child(3) td:nth-child(1) {
+    order: 3;
+    margin-bottom: var(--space-md);
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .stage-table tbody tr:nth-child(1) td:nth-child(2) { order: 4; }
+  .stage-table tbody tr:nth-child(2) td:nth-child(2) { order: 5; }
+  .stage-table tbody tr:nth-child(3) td:nth-child(2) {
+    order: 6;
+    margin-bottom: var(--space-md);
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .stage-table tbody tr:nth-child(1) td:nth-child(3) { order: 7; }
+  .stage-table tbody tr:nth-child(2) td:nth-child(3) { order: 8; }
+  .stage-table tbody tr:nth-child(3) td:nth-child(3) {
+    order: 9;
+    margin-bottom: var(--space-md);
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .stage-table tbody tr:nth-child(1) td::before {
     display: block;
     margin-bottom: var(--space-sm);
     color: var(--gray-dark);
@@ -419,16 +465,20 @@ body {
     font-weight: 650;
   }
 
-  .stage-table tbody td:nth-child(1)::before {
+  .stage-table tbody tr:nth-child(1) td:nth-child(1)::before {
     content: "Primera Entrevista";
   }
 
-  .stage-table tbody td:nth-child(2)::before {
+  .stage-table tbody tr:nth-child(1) td:nth-child(2)::before {
     content: "Descubrimiento";
   }
 
-  .stage-table tbody td:nth-child(3)::before {
+  .stage-table tbody tr:nth-child(1) td:nth-child(3)::before {
     content: "Construcción";
+  }
+
+  .stage-table tbody tr + tr td {
+    padding-top: var(--space-xs);
   }
 
   .stage-table tfoot td {
