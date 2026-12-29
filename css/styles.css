@@ -317,6 +317,33 @@ body {
   max-width: var(--measure-body);
 }
 
+.process .body + .body,
+.process .list + .body,
+.process .pay + .heading,
+.process .pay + .process__sub {
+  margin-top: var(--space-sm);
+}
+
+.process__sub {
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  font-size: clamp(1.08rem, 1.7vw, 1.28rem);
+}
+
+.pay {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--gray-light);
+}
+
+.pay .process__sub {
+  margin-top: 0;
+}
+
+.pay .list {
+  max-width: var(--measure-body);
+}
+
 .footer {
   padding-top: var(--space-xl);
   padding-bottom: var(--space-xl);
