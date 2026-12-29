@@ -391,6 +391,14 @@ body {
   margin-top: 0;
 }
 
+.process .body + .stage-table-wrap {
+  margin-top: var(--space-md);
+}
+
+.process h1.heading {
+  margin-bottom: var(--space-md);
+}
+
 @media (max-width: 800px) {
   .stage-table,
   .stage-table thead,
