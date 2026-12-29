@@ -43,7 +43,8 @@ body {
 .role,
 .proposal,
 .offer,
-.footer {
+.footer,
+.detail-header {
   padding-left: var(--gutter);
   padding-right: var(--gutter);
   background: var(--white);
@@ -51,7 +52,8 @@ body {
 
 .hero,
 .role,
-.footer {
+.footer,
+.detail-header {
   background: var(--gray-wash);
 }
 
@@ -527,6 +529,38 @@ body {
   max-width: var(--measure-body);
 }
 
+.detail-header {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--gray-wash);
+}
+
+.detail-header__inner {
+  width: min(100%, var(--page));
+}
+
+.detail-back {
+  margin: 0 0 var(--space-sm);
+  max-width: var(--measure-body);
+  color: var(--gray-mid);
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.45;
+}
+
+.detail-back a {
+  color: var(--gray-mid);
+  text-decoration: underline;
+}
+
+.detail-back a:focus-visible {
+  outline: 2px solid var(--gray-dark);
+  outline-offset: 3px;
+}
+
+.detail-header .heading {
+  margin-bottom: 0;
+}
+
 .footer {
   padding-top: var(--space-xl);
   padding-bottom: var(--space-xl);
@@ -722,7 +756,8 @@ body {
 
   .offer,
   .compare,
-  .footer {
+  .footer,
+  .detail-header {
     padding-top: var(--space-xl);
     padding-bottom: var(--space-xl);
   }
