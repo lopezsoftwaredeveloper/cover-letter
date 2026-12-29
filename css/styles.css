@@ -375,14 +375,23 @@ body {
   color: var(--gray-mid);
 }
 
-.stage-table tfoot p {
+.stage-lines {
   margin: 0;
   padding: 0;
-  border: 0;
+  list-style: none;
 }
 
-.stage-table tfoot p + p {
+.stage-lines li {
+  margin: 0;
+  padding: 0;
+}
+
+.stage-lines li + li {
   margin-top: var(--space-xs);
+}
+
+.stage-lines li::before {
+  content: "- ";
 }
 
 .stage-table-wrap + .body {
