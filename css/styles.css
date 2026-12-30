@@ -1,9 +1,8 @@
 :root {
   --white: #ffffff;
-  --gray-dark: #2f2f2f;
-  --gray-mid: #6b6b6b;
-  --gray-light: #d4d4d4;
-  --gray-wash: #f8f8f8;
+  --color-dark: #17324D;
+  --color-mid: #2F6F73;
+  --color-light: #D6E4E5;
   --gutter: clamp(1.35rem, 6vw, 5rem);
   --space-2xs: 0.4rem;
   --space-xs: 0.7rem;
@@ -29,7 +28,7 @@ body {
   margin: 0;
   min-height: 100%;
   background: var(--white);
-  color: var(--gray-dark);
+  color: var(--color-dark);
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -52,9 +51,12 @@ body {
 
 .hero,
 .role,
-.footer,
 .detail-header {
-  background: var(--gray-wash);
+  background: var(--color-light);
+}
+
+.footer {
+  background: var(--color-dark);
 }
 
 .hero {
@@ -64,7 +66,7 @@ body {
   min-height: 85svh;
   padding-top: 7.75rem;
   padding-bottom: clamp(2.5rem, 7vw, 5.5rem);
-  border-bottom: 1px solid var(--gray-wash);
+  border-bottom: 1px solid var(--color-light);
 }
 
 .hero__inner,
@@ -81,8 +83,13 @@ body {
 .eyebrow,
 .support {
   margin: 0;
-  color: var(--gray-mid);
+  color: var(--color-mid);
   letter-spacing: 0.01em;
+}
+
+.hero .kicker,
+.role .eyebrow {
+  color: var(--color-dark);
 }
 
 .kicker,
@@ -100,7 +107,7 @@ body {
 
 .display {
   margin: 0 0 var(--space-md);
-  color: var(--gray-dark);
+  color: var(--color-dark);
   font-size: clamp(2.05rem, 6vw, 4rem);
   font-weight: 650;
   line-height: 1.08;
@@ -116,7 +123,7 @@ body {
 .lead,
 .body {
   margin: 0;
-  color: var(--gray-mid);
+  color: var(--color-dark);
 }
 
 .lead {
@@ -133,17 +140,18 @@ body {
 
 .heading {
   margin: 0 0 var(--space-xs);
-  color: var(--gray-dark);
+  color: var(--color-dark);
   font-size: clamp(1.28rem, 2.1vw, 1.65rem);
   font-weight: 650;
   line-height: 1.25;
   text-wrap: balance;
+  box-shadow: 0 2px 0 var(--color-mid);
 }
 
 .compare {
   padding-top: var(--space-2xl);
   padding-bottom: var(--space-2xl);
-  border-bottom: 1px solid var(--gray-wash);
+  border-bottom: 1px solid var(--color-light);
 }
 
 .compare__grid {
@@ -159,7 +167,7 @@ body {
 
 .compare__col + .compare__col {
   padding-left: clamp(1.5rem, 3vw, 2.5rem);
-  border-left: 1px solid var(--gray-light);
+  border-left: 1px solid var(--color-light);
 }
 
 .compare__head {
@@ -200,7 +208,7 @@ body {
   width: var(--badge-size);
   height: var(--badge-size);
   padding: 0.55rem 0.4rem;
-  border: 1px solid var(--gray-light);
+  border: 1px solid var(--color-light);
   border-radius: 2.15rem;
   background: var(--white);
 }
@@ -211,17 +219,16 @@ body {
 }
 
 .float-label__count {
-  color: var(--gray-dark);
+  color: var(--color-mid);
   font-size: clamp(1.55rem, 3.4vw, 2.05rem);
   font-weight: 650;
   letter-spacing: -0.04em;
   line-height: 0.95;
-  opacity: 0.5;
 }
 
 .float-label__word {
   margin-top: var(--space-2xs);
-  color: var(--gray-mid);
+  color: var(--color-mid);
   font-size: clamp(0.68rem, 1.15vw, 0.78rem);
   letter-spacing: 0.01em;
   line-height: 1.15;
@@ -235,8 +242,8 @@ body {
 
 .list li {
   padding: 0.9rem 0;
-  border-bottom: 1px solid var(--gray-light);
-  color: var(--gray-dark);
+  border-bottom: 1px solid var(--color-light);
+  color: var(--color-dark);
   font-size: clamp(1.02rem, 1.4vw, 1.14rem);
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -255,7 +262,7 @@ body {
 .list li > .list--nested > li:last-child {
   padding: 0.28rem 2.5rem 0.28rem 0;
   border-bottom: 0;
-  color: var(--gray-mid);
+  color: var(--color-mid);
   font-size: clamp(0.88rem, 1.15vw, 0.98rem);
 }
 
@@ -289,7 +296,7 @@ body {
 .proposal {
   padding-top: var(--space-2xl);
   padding-bottom: var(--space-md);
-  border-top: 1px solid var(--gray-wash);
+  border-top: 1px solid var(--color-light);
 }
 
 .proposal .display {
@@ -299,7 +306,7 @@ body {
 .offer {
   padding-top: var(--space-xl);
   padding-bottom: var(--space-xl);
-  border-top: 1px solid var(--gray-wash);
+  border-top: 1px solid var(--color-light);
 }
 
 .proposal + .offer {
@@ -334,7 +341,7 @@ body {
 .stage-table td {
   width: 33.33%;
   padding: 0.9rem 0.85rem;
-  border: 1px solid var(--gray-light);
+  border: 1px solid var(--color-light);
   vertical-align: top;
   text-align: left;
   font-weight: 400;
@@ -343,20 +350,20 @@ body {
 }
 
 .stage-table th {
-  background: var(--gray-wash);
-  color: var(--gray-dark);
+  background: var(--color-dark);
+  color: var(--white);
   font-size: clamp(1.02rem, 1.4vw, 1.14rem);
   font-weight: 650;
 }
 
 .stage-table td {
-  color: var(--gray-dark);
+  color: var(--color-dark);
   font-size: clamp(0.95rem, 1.25vw, 1.05rem);
 }
 
 .stage-table tbody td {
-  border-top: 1px solid var(--gray-light);
-  border-bottom: 1px solid var(--gray-light);
+  border-top: 1px solid var(--color-light);
+  border-bottom: 1px solid var(--color-light);
 }
 
 .stage-table tbody tr:nth-child(1) td,
@@ -365,13 +372,13 @@ body {
 }
 
 .stage-table tbody tr:nth-child(2) td {
-  background: var(--gray-wash);
+  background: var(--color-light);
 }
 
 .stage-table tfoot td {
   width: auto;
-  background: var(--gray-wash);
-  color: var(--gray-mid);
+  background: var(--color-light);
+  color: var(--color-dark);
 }
 
 .stage-lines {
@@ -394,12 +401,12 @@ body {
 }
 
 .process .body a {
-  color: var(--gray-mid);
+  color: var(--color-mid);
   text-decoration: underline;
 }
 
 .process .body a:focus-visible {
-  outline: 2px solid var(--gray-dark);
+  outline: 2px solid var(--color-dark);
   outline-offset: 3px;
 }
 
@@ -446,11 +453,11 @@ body {
 
   .stage-table tbody td {
     margin: 0;
-    border: 1px solid var(--gray-light);
+    border: 1px solid var(--color-light);
   }
 
   .stage-table tbody tr:nth-child(1) td {
-    border-top: 1px solid var(--gray-light);
+    border-top: 1px solid var(--color-light);
   }
 
   .stage-table tbody tr:nth-child(1) td:nth-child(1) { order: 1; }
@@ -458,7 +465,7 @@ body {
   .stage-table tbody tr:nth-child(3) td:nth-child(1) {
     order: 3;
     margin-bottom: var(--space-md);
-    border-bottom: 1px solid var(--gray-light);
+    border-bottom: 1px solid var(--color-light);
   }
 
   .stage-table tbody tr:nth-child(1) td:nth-child(2) { order: 4; }
@@ -466,7 +473,7 @@ body {
   .stage-table tbody tr:nth-child(3) td:nth-child(2) {
     order: 6;
     margin-bottom: var(--space-md);
-    border-bottom: 1px solid var(--gray-light);
+    border-bottom: 1px solid var(--color-light);
   }
 
   .stage-table tbody tr:nth-child(1) td:nth-child(3) { order: 7; }
@@ -474,13 +481,15 @@ body {
   .stage-table tbody tr:nth-child(3) td:nth-child(3) {
     order: 9;
     margin-bottom: var(--space-md);
-    border-bottom: 1px solid var(--gray-light);
+    border-bottom: 1px solid var(--color-light);
   }
 
   .stage-table tbody tr:nth-child(1) td::before {
     display: block;
-    margin-bottom: var(--space-sm);
-    color: var(--gray-dark);
+    margin: -0.9rem -0.85rem calc(var(--space-sm) - 0.9rem);
+    padding: 0.9rem 0.85rem;
+    background: var(--color-dark);
+    color: var(--white);
     font-size: 1.02rem;
     font-weight: 650;
   }
@@ -498,7 +507,7 @@ body {
   }
 
   .stage-table tfoot td {
-    border: 1px solid var(--gray-light);
+    border: 1px solid var(--color-light);
   }
 }
 
@@ -518,7 +527,7 @@ body {
 .pay {
   margin-top: var(--space-lg);
   padding-top: var(--space-md);
-  border-top: 1px solid var(--gray-light);
+  border-top: 1px solid var(--color-light);
 }
 
 .pay .process__sub {
@@ -532,7 +541,7 @@ body {
 .detail-header {
   padding-top: var(--space-xl);
   padding-bottom: var(--space-xl);
-  border-bottom: 1px solid var(--gray-wash);
+  border-bottom: 1px solid var(--color-light);
 }
 
 .detail-header__inner {
@@ -542,29 +551,30 @@ body {
 .detail-back {
   margin: 0 0 var(--space-sm);
   max-width: var(--measure-body);
-  color: var(--gray-mid);
+  color: var(--color-dark);
   font-size: clamp(0.95rem, 1.4vw, 1.05rem);
   line-height: 1.45;
 }
 
 .detail-back a {
-  color: var(--gray-mid);
+  color: var(--color-dark);
   text-decoration: underline;
 }
 
 .detail-back a:focus-visible {
-  outline: 2px solid var(--gray-dark);
+  outline: 2px solid var(--color-dark);
   outline-offset: 3px;
 }
 
 .detail-header .heading {
   margin-bottom: 0;
+  box-shadow: none;
 }
 
 .footer {
   padding-top: var(--space-xl);
   padding-bottom: var(--space-xl);
-  border-top: 1px solid var(--gray-wash);
+  border-top: 1px solid var(--color-dark);
 }
 
 .footer__inner {
@@ -573,19 +583,22 @@ body {
 
 .footer .heading {
   margin-bottom: var(--space-md);
+  color: var(--white);
+  box-shadow: none;
 }
 
 .footer .body {
   max-width: var(--measure-body);
+  color: var(--white);
 }
 
 .footer a {
-  color: var(--gray-mid);
+  color: var(--white);
   text-decoration: underline;
 }
 
 .footer a:focus-visible {
-  outline: 2px solid var(--gray-dark);
+  outline: 2px solid var(--white);
   outline-offset: 3px;
 }
 
@@ -596,7 +609,7 @@ body {
 .reel {
   position: relative;
   overflow: hidden;
-  background: var(--gray-dark);
+  background: var(--color-dark);
 }
 
 .reel video {
@@ -604,7 +617,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: var(--gray-dark);
+  background: var(--color-dark);
 }
 
 .reel__play {
@@ -614,10 +627,10 @@ body {
   transform: translate(-50%, -50%);
   margin: 0;
   padding: 0.7rem 1rem;
-  border: 1px solid var(--gray-light);
+  border: 1px solid var(--color-light);
   border-radius: 2.15rem;
   background: var(--white);
-  color: var(--gray-dark);
+  color: var(--color-dark);
   font: inherit;
   font-size: 0.95rem;
   cursor: pointer;
@@ -628,7 +641,7 @@ body {
 }
 
 .reel__play:focus-visible {
-  outline: 2px solid var(--gray-dark);
+  outline: 2px solid var(--white);
   outline-offset: 3px;
 }
 
@@ -652,7 +665,7 @@ body {
     width: var(--reel-rail);
     height: 100vh;
     height: 100svh;
-    border-left: 1px solid var(--gray-light);
+    border-left: 1px solid var(--color-light);
   }
 
   .reel {
@@ -666,7 +679,7 @@ body {
 @media (max-width: 800px) {
   body {
     padding-bottom: calc(30svh + 1.75rem + env(safe-area-inset-bottom));
-    background: var(--gray-wash);
+    background: var(--color-dark);
   }
 
   .reel-slot {
@@ -685,7 +698,7 @@ body {
     width: calc(30svh * 9 / 16);
     height: 30svh;
     margin: 0;
-    border: 1px solid var(--gray-light);
+    border: 1px solid var(--color-light);
   }
 
   .reel__play {
@@ -708,7 +721,7 @@ body {
 
 @media (hover: hover) {
   .list li:hover {
-    color: var(--gray-mid);
+    color: var(--color-mid);
   }
 }
 
@@ -722,7 +735,7 @@ body {
     padding-left: 0;
     padding-top: var(--space-lg);
     border-left: 0;
-    border-top: 1px solid var(--gray-light);
+    border-top: 1px solid var(--color-light);
   }
 }
 
@@ -789,7 +802,7 @@ body {
   display: grid;
   grid-template-columns: repeat(var(--timeline-years), minmax(0, 1fr));
   margin: 0 0 var(--space-xs);
-  color: var(--gray-mid);
+  color: var(--color-mid);
   font-size: 0.72rem;
   line-height: 1.2;
 }
@@ -814,11 +827,12 @@ body {
 }
 
 .timeline__item--work .timeline__bar {
-  background: var(--gray-mid);
+  background: var(--color-mid);
 }
 
 .timeline__item--education .timeline__bar {
-  background: var(--gray-light);
+  background: var(--color-light);
+  box-shadow: inset 0 0 0 1px var(--color-mid);
 }
 
 @media (min-width: 801px) {
@@ -844,17 +858,17 @@ body {
     z-index: 1;
     pointer-events: none;
     background-image:
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--gray-light) 0 2px, transparent 2px 5px);
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px);
     background-size: 1px 100%;
     background-repeat: no-repeat;
     background-position:
@@ -878,8 +892,8 @@ body {
   .timeline__track {
     position: relative;
     min-height: 2.55rem;
-    background: var(--gray-wash);
-    border: 1px solid var(--gray-wash);
+    background: var(--white);
+    border: 1px solid var(--white);
   }
 
   .timeline--compact .timeline__years {
@@ -907,7 +921,7 @@ body {
     top: 50%;
     z-index: 3;
     max-width: calc(100% - 12.5px);
-    color: var(--gray-dark);
+    color: var(--color-dark);
     font-size: 0.92rem;
     line-height: 1.25;
     white-space: nowrap;
@@ -981,7 +995,7 @@ body {
   }
 
   .timeline__item--education .timeline__bar {
-    outline: none;
+    outline: 1px solid var(--color-mid);
   }
 
   .timeline__item.is-overlap .timeline__bar,
@@ -1024,14 +1038,14 @@ body {
   }
 
   .timeline__item--work .timeline__label {
-    background: var(--gray-mid);
+    background: var(--color-mid);
     color: var(--white);
     padding-bottom: 0.78rem;
   }
 
   .timeline__item--education .timeline__label {
-    background: var(--gray-light);
-    color: var(--gray-dark);
+    background: var(--color-light);
+    color: var(--color-dark);
   }
 
   .timeline__span {
