@@ -1020,6 +1020,9 @@ body {
 
   .timeline__item--education .timeline__bar {
     outline: none;
+    box-shadow:
+      inset 0 1px 0 var(--color-mid),
+      inset 0 -1px 0 var(--color-mid);
   }
 
   .timeline__item.is-overlap .timeline__bar,
