@@ -501,7 +501,7 @@ body {
 
   .stage-table tbody tr:nth-child(1) td::before {
     display: block;
-    margin: -0.9rem -0.85rem calc(var(--space-sm) - 0.9rem);
+    margin: -0.9rem -0.85rem var(--space-sm);
     padding: 0.9rem 0.85rem;
     background: var(--color-dark);
     color: var(--white);
