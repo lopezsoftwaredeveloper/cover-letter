@@ -3,6 +3,8 @@
   --color-dark: #17324D;
   --color-mid: #2F6F73;
   --color-light: #D6E4E5;
+  --color-line: #93B5B7;
+  --color-line-soft: #B5CDCE;
   --gutter: clamp(1.35rem, 6vw, 5rem);
   --space-2xs: 0.4rem;
   --space-xs: 0.7rem;
@@ -167,7 +169,7 @@ body {
 
 .compare__col + .compare__col {
   padding-left: clamp(1.5rem, 3vw, 2.5rem);
-  border-left: 1px solid var(--color-light);
+  border-left: 1px solid var(--color-line-soft);
 }
 
 .compare__head {
@@ -208,7 +210,7 @@ body {
   width: var(--badge-size);
   height: var(--badge-size);
   padding: 0.55rem 0.4rem;
-  border: 1px solid var(--color-light);
+  border: 1px solid var(--color-line-soft);
   border-radius: 2.15rem;
   background: var(--white);
 }
@@ -242,7 +244,7 @@ body {
 
 .list li {
   padding: 0.9rem 0;
-  border-bottom: 1px solid var(--color-light);
+  border-bottom: 1px solid var(--color-line-soft);
   color: var(--color-dark);
   font-size: clamp(1.02rem, 1.4vw, 1.14rem);
   line-height: 1.45;
@@ -341,7 +343,7 @@ body {
 .stage-table td {
   width: 33.33%;
   padding: 0.9rem 0.85rem;
-  border: 1px solid var(--color-light);
+  border: 1px solid var(--color-line);
   vertical-align: top;
   text-align: left;
   font-weight: 400;
@@ -362,8 +364,8 @@ body {
 }
 
 .stage-table tbody td {
-  border-top: 1px solid var(--color-light);
-  border-bottom: 1px solid var(--color-light);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .stage-table tbody tr:nth-child(1) td,
@@ -453,11 +455,11 @@ body {
 
   .stage-table tbody td {
     margin: 0;
-    border: 1px solid var(--color-light);
+    border: 1px solid var(--color-line);
   }
 
   .stage-table tbody tr:nth-child(1) td {
-    border-top: 1px solid var(--color-light);
+    border-top: 1px solid var(--color-line);
   }
 
   .stage-table tbody tr:nth-child(1) td:nth-child(1) { order: 1; }
@@ -465,7 +467,7 @@ body {
   .stage-table tbody tr:nth-child(3) td:nth-child(1) {
     order: 3;
     margin-bottom: var(--space-md);
-    border-bottom: 1px solid var(--color-light);
+    border-bottom: 1px solid var(--color-line);
   }
 
   .stage-table tbody tr:nth-child(1) td:nth-child(2) { order: 4; }
@@ -473,7 +475,7 @@ body {
   .stage-table tbody tr:nth-child(3) td:nth-child(2) {
     order: 6;
     margin-bottom: var(--space-md);
-    border-bottom: 1px solid var(--color-light);
+    border-bottom: 1px solid var(--color-line);
   }
 
   .stage-table tbody tr:nth-child(1) td:nth-child(3) { order: 7; }
@@ -481,7 +483,7 @@ body {
   .stage-table tbody tr:nth-child(3) td:nth-child(3) {
     order: 9;
     margin-bottom: var(--space-md);
-    border-bottom: 1px solid var(--color-light);
+    border-bottom: 1px solid var(--color-line);
   }
 
   .stage-table tbody tr:nth-child(1) td::before {
@@ -507,7 +509,7 @@ body {
   }
 
   .stage-table tfoot td {
-    border: 1px solid var(--color-light);
+    border: 1px solid var(--color-line);
   }
 }
 
@@ -527,7 +529,7 @@ body {
 .pay {
   margin-top: var(--space-lg);
   padding-top: var(--space-md);
-  border-top: 1px solid var(--color-light);
+  border-top: 1px solid var(--color-line-soft);
 }
 
 .pay .process__sub {
@@ -627,7 +629,7 @@ body {
   transform: translate(-50%, -50%);
   margin: 0;
   padding: 0.7rem 1rem;
-  border: 1px solid var(--color-light);
+  border: 1px solid var(--color-line-soft);
   border-radius: 2.15rem;
   background: var(--white);
   color: var(--color-dark);
@@ -665,7 +667,7 @@ body {
     width: var(--reel-rail);
     height: 100vh;
     height: 100svh;
-    border-left: 1px solid var(--color-light);
+    border-left: 1px solid var(--color-line-soft);
   }
 
   .reel {
@@ -698,7 +700,7 @@ body {
     width: calc(30svh * 9 / 16);
     height: 30svh;
     margin: 0;
-    border: 1px solid var(--color-light);
+    border: 1px solid var(--color-line-soft);
   }
 
   .reel__play {
@@ -735,7 +737,7 @@ body {
     padding-left: 0;
     padding-top: var(--space-lg);
     border-left: 0;
-    border-top: 1px solid var(--color-light);
+    border-top: 1px solid var(--color-line-soft);
   }
 }
 
@@ -858,17 +860,17 @@ body {
     z-index: 1;
     pointer-events: none;
     background-image:
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(to bottom, var(--color-light) 0 2px, transparent 2px 5px);
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(to bottom, var(--color-line-soft) 0 2px, transparent 2px 5px);
     background-size: 1px 100%;
     background-repeat: no-repeat;
     background-position:
@@ -1001,6 +1003,11 @@ body {
   .timeline__item.is-overlap .timeline__bar,
   .timeline__item.is-overlap .timeline__label {
     border-top: 1px solid var(--white);
+  }
+
+  .timeline__item--education.is-overlap .timeline__bar,
+  .timeline__item--education.is-overlap .timeline__label {
+    border-top: 1px solid var(--color-line);
   }
 
   .timeline__item--work[data-lane="1"] .timeline__bar,
