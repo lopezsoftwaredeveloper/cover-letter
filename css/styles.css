@@ -185,6 +185,17 @@ body {
   border-left: 1px solid var(--color-line-soft);
 }
 
+/* Flex with a zero basis keeps both content widths equal despite the divider padding. */
+@media (min-width: 801px) {
+  .compare__grid {
+    display: flex;
+  }
+
+  .compare__col {
+    flex: 1 1 0;
+  }
+}
+
 .compare__head {
   display: flex;
   align-items: center;
@@ -195,6 +206,7 @@ body {
 }
 
 .compare__titles {
+  flex: 1;
   min-width: 0;
 }
 
